@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bg Tutor (bgtutor.com) | High School Math & Academic Tutoring</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-badge">Bg</span>
+                <div class="logo-text">
+                    <span class="brand-name">Bg Tutor</span>
+                    <span class="brand-domain">bgtutor.com</span>
+                </div>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#subjects">Subjects</a>
+                <a href="#tutor-lab">Interactive Lab</a>
+                <a href="#practice">Practice Quiz</a>
+                <a href="#book-session">Book a Tutor</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('loginModal')">Student Login</button>
+                <a href="#book-session" class="btn btn-primary">Free Trial</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="pill-tag">Grades 9 – 12 • STEM & Humanities</span>
+                <h1>Master High School Math & Beyond with <span class="highlight">Bg Tutor</span></h1>
+                <p>Personalized 1-on-1 tutoring, step-by-step interactive math solvers, and exam-ready practice across Algebra, Calculus, Physics, Chemistry, and English.</p>
+                <div class="hero-cta">
+                    <a href="#tutor-lab" class="btn btn-primary btn-lg">Try Interactive Math Lab</a>
+                    <a href="#subjects" class="btn btn-secondary btn-lg">Explore Subjects</a>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>12+</strong><span>HS Subjects</span></div>
+                    <div><strong>98%</strong><span>Grade Improvement</span></div>
+                    <div><strong>24/7</strong><span>Study Tools</span></div>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="card-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="card-title">Live Lesson Preview — Calculus I</span>
+                </div>
+                <div class="card-body">
+                    <div class="math-step">
+                        <span class="step-label">Problem:</span>
+                        <code>Find the derivative of f(x) = 3x² + 5x - 7</code>
+                    </div>
+                    <div class="math-step">
+                        <span class="step-label">Power Rule:</span>
+                        <code>d/dx [xⁿ] = n·xⁿ⁻¹</code>
+                    </div>
+                    <div class="math-step success">
+                        <span class="step-label">Solution:</span>
+                        <code>f'(x) = 6x + 5</code>
+                    </div>
+                    <p class="tutor-note">💡 <strong>Bg Tutor Tip:</strong> The derivative of any constant (-7) is always 0!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Catalog -->
+    <section id="subjects" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>High School Curriculum</h2>
+                <p>Filter by department to explore structured lessons, formula sheets, and live tutoring tracks.</p>
+                <div class="filter-tabs" id="subjectFilters">
+                    <button class="tab active" data-filter="all">All Subjects</button>
+                    <button class="tab" data-filter="math">Mathematics</button>
+                    <button class="tab" data-filter="science">Sciences</button>
+                    <button class="tab" data-filter="humanities">Humanities & Tech</button>
+                </div>
+            </div>
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Math & Science Lab -->
+    <section id="tutor-lab" class="section bg-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>Bg Interactive Study Lab</h2>
+                <p>Practice solving equations step-by-step or generate quick study flashcards for any subject.</p>
+            </div>
+            <div class="lab-grid">
+                <!-- Quadratic Equation Solver -->
+                <div class="lab-panel">
+                    <h3>📐 Step-by-Step Quadratic Solver</h3>
+                    <p class="muted">Solve equations of the form <strong>ax² + bx + c = 0</strong></p>
+                    <div class="equation-inputs">
+                        <label>a = <input type="number" id="coefA" value="1" step="any"></label>
+                        <label>b = <input type="number" id="coefB" value="-5" step="any"></label>
+                        <label>c = <input type="number" id="coefC" value="6" step="any"></label>
+                        <button class="btn btn-primary" onclick="solveQuadratic()">Solve Now</button>
+                    </div>
+                    <div id="quadraticOutput" class="solver-output"></div>
+                </div>
+
+                <!-- Flashcard Study Deck -->
+                <div class="lab-panel">
+                    <h3>🗂️ Multi-Subject Flashcards</h3>
+                    <div class="flashcard-controls">
+                        <select id="deckSelect" onchange="loadFlashcardDeck()">
+                            <option value="math">Algebra & Trigonometry</option>
+                            <option value="physics">High School Physics</option>
+                            <option value="chemistry">General Chemistry</option>
+                            <option value="english">Literature & Grammar</option>
+                        </select>
+                        <span id="cardCounter" class="badge">1 / 4</span>
+                    </div>
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner" id="flashcardInner">
+                            <div class="flashcard-front">
+                                <span class="card-hint">Click card to flip</span>
+                                <h4 id="cardQuestion">Loading...</h4>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="card-hint">Answer</span>
+                                <p id="cardAnswer">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-nav">
+                        <button class="btn btn-outline" onclick="prevCard()">← Previous</button>
+                        <button class="btn btn-secondary" onclick="flipCard()">Flip Card</button>
+                        <button class="btn btn-outline" onclick="nextCard()">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Quiz Engine -->
+    <section id="practice" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Quick Diagnostic Quiz</h2>
+                <p>Test your high school readiness across Math, Science, and English.</p>
+            </div>
+            <div class="quiz-box">
+                <div class="quiz-top">
+                    <select id="quizSubject" onchange="startQuiz()">
+                        <option value="math">High School Math (Algebra & Geometry)</option>
+                        <option value="science">Physics & Chemistry</option>
+                        <option value="english">English & Reading Comprehension</option>
+                    </select>
+                    <div class="quiz-score">Score: <strong id="scoreDisplay">0</strong></div>
+                </div>
+                <div id="quizContent">
+                    <h3 id="quizQuestion">Question text goes here</h3>
+                    <div id="quizOptions" class="quiz-options"></div>
+                    <div id="quizFeedback" class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-footer">
+                    <span id="quizProgress">Question 1 of 3</span>
+                    <button class="btn btn-primary" id="nextQuizBtn" onclick="nextQuizQuestion()" disabled>Next Question</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book a Session Section -->
+    <section id="book-session" class="section bg-alt">
+        <div class="container booking-grid">
+            <div class="booking-info">
+                <h2>Book a 1-on-1 Session at Bg Tutor</h2>
+                <p>Need personalized help before an exam or struggling with a tough unit? Schedule a live online session with a verified high school specialist.</p>
+                <ul class="check-list">
+                    <li>✔ Custom lesson plans tailored to your school syllabus</li>
+                    <li>✔ Interactive digital whiteboard & homework review</li>
+                    <li>✔ Flexible weekday & weekend slots</li>
+                    <li>✔ First 30-minute diagnostic session is 100% free</li>
+                </ul>
+            </div>
+            <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+                <h3>Schedule Your Session</h3>
+                <div class="form-group">
+                    <label for="studentName">Student Full Name</label>
+                    <input type="text" id="studentName" required placeholder="e.g., Alex Mercer">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gradeLevel">Grade Level</label>
+                        <select id="gradeLevel" required>
+                            <option value="Grade 9">Grade 9 (Freshman)</option>
+                            <option value="Grade 10">Grade 10 (Sophomore)</option>
+                            <option value="Grade 11">Grade 11 (Junior)</option>
+                            <option value="Grade 12">Grade 12 (Senior)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookSubject">Subject</label>
+                        <select id="bookSubject" required>
+                            <option value="Algebra I & II">Algebra I & II</option>
+                            <option value="Geometry & Trig">Geometry & Trigonometry</option>
+                            <option value="Pre-Calculus & Calculus">Pre-Calculus & Calculus</option>
+                            <option value="Physics">High School Physics</option>
+                            <option value="Chemistry">High School Chemistry</option>
+                            <option value="Biology">High School Biology</option>
+                            <option value="English & Essay Writing">English & Essay Writing</option>
+                            <option value="Computer Science">Computer Science</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Parent or Student Email</label>
+                    <input type="email" id="studentEmail" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="topicNotes">Specific Topic or Goal</label>
+                    <textarea id="topicNotes" rows="3" placeholder="e.g., Preparing for quadratic equations test next Friday..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Confirm Free Trial Booking</button>
+                <div id="bookingConfirmation" class="booking-success hidden"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="logo footer-logo">
+                    <span class="logo-badge">Bg</span>
+                    <span class="brand-name">Bg Tutor</span>
+                </div>
+                <p>Empowering high school students to master mathematics, sciences, and humanities at <strong>bgtutor.com</strong>.</p>
+            </div>
+            <div>
+                <h4>Math Tracks</h4>
+                <ul>
+                    <li><a href="#subjects">Algebra I & II</a></li>
+                    <li><a href="#subjects">Geometry & Trigonometry</a></li>
+                    <li><a href="#subjects">Pre-Calculus & AP Calculus</a></li>
+                    <li><a href="#subjects">Statistics & Probability</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Other Subjects</h4>
+                <ul>
+                    <li><a href="#subjects">Physics & Chemistry</a></li>
+                    <li><a href="#subjects">Biology</a></li>
+                    <li><a href="#subjects">English Literature & Writing</a></li>
+                    <li><a href="#subjects">World History & CS</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: support@bgtutor.com</p>
+                <p>Web: www.bgtutor.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bg Tutor (bgtutor.com). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Student Portal Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <div class="logo" style="margin-bottom: 1rem;">
+                <span class="logo-badge">Bg</span>
+                <span class="brand-name">Bg Tutor Portal</span>
+            </div>
+            <p class="muted">Sign in to access your saved flashcards, session notes, and progress tracker.</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Student Email</label>
+                    <input type="email" id="loginEmail" required placeholder="you@bgtutor.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            <div id="loginStatus" class="booking-success hidden" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+
+    <!-- Subject Syllabus Modal -->
+    <div id="syllabusModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('syllabusModal')">&times;</button>
+            <span id="modalCategory" class="pill-tag">Department</span>
+            <h3 id="modalTitle" style="margin: 0.5rem 0;">Subject Title</h3>
+            <p id="modalDesc" class="muted"></p>
+            <h4 style="margin-top: 1rem;">Key Topics Covered:</h4>
+            <ul id="modalTopics" class="check-list" style="margin: 0.75rem 0 1.25rem;"></ul>
+            <a href="#book-session" class="btn btn-primary btn-block" onclick="closeModal('syllabusModal')">Book a Tutor for This Subject</a>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
